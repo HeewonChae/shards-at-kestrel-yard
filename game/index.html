@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shards at Kestrel Yard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f2a33'/%3E%3Cpath d='M3 12l4-8 2 5 4-3-2 6z' fill='%23cfe0d2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header class="bar">
+    <h1>Shards at Kestrel Yard</h1>
+    <div class="status">
+      <span id="count" aria-live="polite">Clues 0/11</span>
+      <span id="lives" role="img" aria-label="3 accusations left"></span>
+    </div>
+  </header>
+
+  <main class="scene">
+    <svg id="room" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid meet" role="group" aria-label="The showroom of Kestrel Yard Pottery">
+      <defs>
+        <radialGradient id="glow" cx="50%" cy="60%" r="60%">
+          <stop offset="0" stop-color="#ffb15a"/><stop offset=".55" stop-color="#b9501f"/><stop offset="1" stop-color="#2a1510"/>
+        </radialGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0d1730"/><stop offset="1" stop-color="#263a63"/>
+        </linearGradient>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1f2a33"/><stop offset="1" stop-color="#2f3d47"/>
+        </linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4a3829"/><stop offset="1" stop-color="#6a513a"/>
+        </linearGradient>
+        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#cfe0ff" stop-opacity=".22"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <!-- wall and floor -->
+      <rect width="800" height="470" fill="url(#wall)"/>
+      <rect y="440" width="800" height="30" fill="#18212a"/>
+      <rect y="470" width="800" height="330" fill="url(#floor)"/>
+      <g stroke="#3a2b1f" stroke-width="2" opacity=".7">
+        <path d="M0 520H800M0 580H800M0 650H800M0 730H800"/>
+        <path d="M120 470V520M430 470V520M690 470V520M260 520V580M560 520V580M90 580V650M380 580V650M640 580V650M210 650V730M500 650V730M740 650V730M60 730V800M340 730V800M600 730V800"/>
+      </g>
+      <!-- dried slip film on the boards -->
+      <rect y="470" width="800" height="330" fill="#e6ddcb" opacity=".13"/>
+      <g fill="none" stroke="#efe7d6" stroke-width="5" stroke-linecap="round" opacity=".16">
+        <path d="M30 620q80-50 160 0t160 0"/><path d="M20 700q90-50 180 0t180 0"/><path d="M430 770q80-40 160 0t160 0"/><path d="M520 600q60-30 120 0"/>
+      </g>
+
+      <!-- high window with its two empty hooks -->
+      <rect x="296" y="26" width="208" height="118" rx="4" fill="#5d4c3b"/>
+      <rect x="306" y="36" width="188" height="98" fill="url(#sky)"/>
+      <circle cx="452" cy="70" r="20" fill="#f3efdc"/><circle cx="444" cy="64" r="18" fill="#17244a" opacity=".55"/>
+      <g fill="#fff" opacity=".8"><circle cx="330" cy="58" r="1.6"/><circle cx="372" cy="96" r="1.4"/><circle cx="398" cy="52" r="1.8"/><circle cx="348" cy="112" r="1.2"/></g>
+      <path d="M400 36V134M306 85H494" stroke="#5d4c3b" stroke-width="6"/>
+      <g fill="none" stroke="#c9a24d" stroke-width="5" stroke-linecap="round"><path d="M330 160v10q0 8 8 8"/><path d="M462 160v10q0 8 8 8"/></g>
+      <polygon points="306,134 494,134 560,640 240,640" fill="url(#beam)"/>
+
+      <!-- window pole, leaning by the hatch -->
+      <ellipse cx="42" cy="474" rx="26" ry="6" fill="#000" opacity=".3"/>
+      <path d="M34 470L74 168" stroke="#b58c55" stroke-width="9" stroke-linecap="round"/>
+      <path d="M74 168q4-34 26-30q16 4 8 22" fill="none" stroke="#3f9a72" stroke-width="8" stroke-linecap="round"/>
+      <path d="M104 142l6 6" stroke="#c9a24d" stroke-width="7" stroke-linecap="round"/>
+      <path d="M51 342l6-44" stroke="#2f62d6" stroke-width="11" stroke-linecap="round"/>
+
+      <!-- hatch into the kiln room -->
+      <rect x="112" y="176" width="180" height="176" rx="4" fill="#6b5846"/>
+      <rect x="124" y="188" width="156" height="142" fill="url(#glow)"/>
+      <path d="M150 330v-56q0-46 52-46t52 46v56z" fill="#3a2318"/>
+      <rect x="182" y="262" width="40" height="46" rx="5" fill="#ffc46b"/><rect x="188" y="268" width="28" height="34" rx="3" fill="#fff0c2"/>
+      <rect x="106" y="330" width="192" height="22" rx="3" fill="#8a745c"/>
+      <path d="M170 338h62" stroke="#d9c9ae" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="250" cy="340" rx="8" ry="5" fill="#2f62d6"/>
+
+      <!-- kiln chart recorder -->
+      <rect x="312" y="196" width="88" height="108" rx="8" fill="#d6ccb4"/>
+      <rect x="312" y="196" width="88" height="108" rx="8" fill="none" stroke="#8b8169" stroke-width="3"/>
+      <circle cx="356" cy="244" r="34" fill="#f6f1e2" stroke="#8b8169" stroke-width="2"/>
+      <circle cx="356" cy="244" r="20" fill="none" stroke="#c7bfa8" stroke-width="1.5"/>
+      <path d="M356 221a23 23 0 0 1 20 11l12-9l-7 14a23 23 0 0 1-25 30a23 23 0 0 1-23-23" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="356" cy="244" r="3" fill="#555"/>
+      <path d="M386 290L360 250" stroke="#555" stroke-width="3" stroke-linecap="round"/>
+      <rect x="326" y="286" width="26" height="8" rx="2" fill="#8b8169"/>
+
+      <!-- glaze shelf -->
+      <g>
+        <rect x="440" y="290" width="164" height="10" fill="#7a6450"/><rect x="440" y="392" width="164" height="10" fill="#7a6450"/>
+        <path d="M448 300v92M596 300v92" stroke="#5b4a3a" stroke-width="5"/>
+        <rect x="452" y="244" width="40" height="46" rx="4" fill="#ece7da"/><rect x="452" y="244" width="40" height="8" fill="#c9c2b1"/>
+        <rect x="500" y="250" width="36" height="40" rx="4" fill="#a9b8a0"/><rect x="500" y="250" width="36" height="7" fill="#8a9a82"/>
+        <rect x="546" y="240" width="46" height="50" rx="4" fill="#f4f0e6"/><rect x="546" y="240" width="46" height="8" fill="#c9c2b1"/>
+        <!-- the cobalt bucket -->
+        <path d="M458 330h70l-6 62h-58z" fill="#d9d4c8"/>
+        <ellipse cx="493" cy="330" rx="35" ry="8" fill="#2f62d6"/><ellipse cx="493" cy="330" rx="35" ry="8" fill="none" stroke="#b9b3a4" stroke-width="3"/>
+        <path d="M470 336v26M512 337v16" stroke="#2f62d6" stroke-width="5" stroke-linecap="round"/>
+        <rect x="476" y="364" width="36" height="16" fill="#fff"/><path d="M480 370h28M480 375h18" stroke="#555" stroke-width="2"/>
+        <rect x="542" y="352" width="24" height="40" rx="3" fill="#2f62d6"/><rect x="570" y="360" width="22" height="32" rx="3" fill="#3d74ea"/>
+      </g>
+
+      <!-- pinboard -->
+      <rect x="612" y="58" width="164" height="140" rx="4" fill="#6b5846"/>
+      <rect x="620" y="66" width="148" height="124" fill="#a97f52"/>
+      <rect x="630" y="76" width="50" height="40" fill="#e9e2cf" transform="rotate(-4 655 96)"/>
+      <rect x="712" y="124" width="44" height="52" fill="#d7dfe6" transform="rotate(5 734 150)"/>
+      <rect x="686" y="78" width="66" height="50" fill="#fffbe9" transform="rotate(3 719 103)"/>
+      <path d="M694 92h48M694 102h44M694 112h30" stroke="#6a6558" stroke-width="2.5" transform="rotate(3 719 103)"/>
+      <circle cx="720" cy="80" r="5" fill="#c0392b"/><circle cx="654" cy="80" r="4" fill="#3f9a72"/><circle cx="734" cy="128" r="4" fill="#c9a24d"/>
+      <rect x="634" y="130" width="60" height="44" fill="#efe9d8"/><path d="M642 142h44M642 152h36M642 162h40" stroke="#9a9484" stroke-width="2"/>
+
+      <!-- tool rack -->
+      <rect x="624" y="250" width="152" height="12" rx="3" fill="#7a6450"/>
+      <g stroke="#c9a24d" stroke-width="4" stroke-linecap="round"><path d="M654 262v10M704 262v10M750 262v10"/></g>
+      <!-- mallet with a cobweb -->
+      <rect x="648" y="272" width="12" height="96" rx="4" fill="#b58c55"/><rect x="632" y="356" width="44" height="34" rx="12" fill="#8c6a43"/>
+      <path d="M654 268L634 356M654 268L642 320M640 300l12 6M637 330l10 8" stroke="#e8e8e8" stroke-width="1.2" opacity=".75" fill="none"/>
+      <!-- kiln rake, furred with ash -->
+      <path d="M704 272v92" stroke="#9aa0a3" stroke-width="7" stroke-linecap="round"/><path d="M688 366h32M690 366v14M704 366v14M718 366v14" stroke="#9aa0a3" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#d5d8d9" opacity=".8"><circle cx="700" cy="300" r="3"/><circle cx="708" cy="330" r="3"/><circle cx="696" cy="372" r="3"/><circle cx="714" cy="376" r="2.5"/></g>
+      <!-- wire cutter -->
+      <path d="M750 272q-14 40 0 70" fill="none" stroke="#cfcfcf" stroke-width="2"/><rect x="744" y="340" width="12" height="22" rx="4" fill="#b58c55"/>
+
+      <!-- desk with the letter and the folder -->
+      <rect x="552" y="506" width="240" height="20" rx="3" fill="#8a6a48"/>
+      <rect x="552" y="526" width="240" height="10" fill="#5e4631"/>
+      <path d="M572 536v112M772 536v112" stroke="#5e4631" stroke-width="14"/>
+      <rect x="582" y="550" width="180" height="40" fill="#6f553b"/><circle cx="672" cy="570" r="5" fill="#c9a24d"/>
+      <g transform="rotate(-5 624 486)">
+        <rect x="582" y="456" width="86" height="52" fill="#fffbe9"/><path d="M592 470h62M592 480h66M592 490h40" stroke="#6a6558" stroke-width="2.5"/>
+        <circle cx="650" cy="496" r="8" fill="#c0392b"/>
+      </g>
+      <g transform="rotate(4 738 484)">
+        <rect x="696" y="452" width="86" height="56" rx="3" fill="#a5462f"/><rect x="696" y="452" width="34" height="10" rx="3" fill="#c25a40"/>
+        <rect x="710" y="470" width="58" height="22" fill="#f3ead6"/><path d="M716 478h46M716 485h30" stroke="#6a6558" stroke-width="2"/>
+      </g>
+
+      <!-- plinth, empty -->
+      <ellipse cx="400" cy="664" rx="78" ry="14" fill="#000" opacity=".3"/>
+      <rect x="352" y="440" width="96" height="222" fill="#e5e0d4"/><rect x="424" y="440" width="24" height="222" fill="#c8c2b3"/>
+      <rect x="340" y="422" width="120" height="20" rx="2" fill="#f4f0e6"/>
+      <ellipse cx="400" cy="424" rx="30" ry="5" fill="none" stroke="#b9b3a4" stroke-width="2" stroke-dasharray="5 4"/>
+      <rect x="372" y="520" width="56" height="22" fill="#c9a24d"/><path d="M380 528h40M384 535h32" stroke="#5e4631" stroke-width="2"/>
+
+      <!-- the shards -->
+      <g stroke="#7f8f86" stroke-width="1.5">
+        <polygon points="300,716 336,682 362,706 340,736" fill="#cfe0d2"/>
+        <polygon points="372,690 420,676 438,716 398,734" fill="#dcebdc"/>
+        <polygon points="446,696 486,684 508,722 462,738" fill="#c5d8c9"/>
+        <polygon points="322,754 356,742 366,768 330,774" fill="#dcebdc"/>
+        <polygon points="416,746 452,744 446,774 420,772" fill="#cfe0d2"/>
+        <polygon points="486,750 512,744 520,768 496,772" fill="#dcebdc"/>
+        <polygon points="268,740 288,728 296,752 276,758" fill="#c5d8c9"/>
+      </g>
+      <path d="M384 700q14-16 30 0q-4 10-14 14" fill="none" stroke="#2b3c4a" stroke-width="4" stroke-linecap="round"/>
+      <path d="M456 708q14 6 30-6" fill="none" stroke="#2b3c4a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M404 690a9 9 0 0 1 14 8" fill="none" stroke="#6d7d74" stroke-width="3"/><circle cx="412" cy="692" r="2.6" fill="#3f9a72"/>
+
+      <!-- mop, bucket and Odile's track -->
+      <path d="M150 470L186 560" stroke="#b58c55" stroke-width="7" stroke-linecap="round"/>
+      <path d="M170 552q20-8 36 6l-8 22q-22 6-40-8z" fill="#d8d2c2"/>
+      <path d="M96 520h60l-8 56h-44z" fill="#8f9aa0"/><ellipse cx="126" cy="520" rx="30" ry="7" fill="#b7c0c4"/>
+      <g fill="#33261b" opacity=".55">
+        <ellipse cx="60" cy="772" rx="11" ry="20" transform="rotate(38 60 772)"/><ellipse cx="104" cy="742" rx="11" ry="20" transform="rotate(42 104 742)"/>
+        <ellipse cx="136" cy="700" rx="10" ry="19" transform="rotate(40 136 700)"/><ellipse cx="180" cy="676" rx="10" ry="19" transform="rotate(44 180 676)"/>
+        <ellipse cx="208" cy="640" rx="10" ry="18" transform="rotate(40 208 640)"/><ellipse cx="236" cy="652" rx="10" ry="18" transform="rotate(46 236 652)"/>
+      </g>
+
+      <!-- the glove under the film -->
+      <g transform="rotate(-18 628 734)">
+        <path d="M596 742q-4-22 14-26l8-22q6-6 10 2l-2 18l6-22q6-6 10 2l-2 22l8-16q6-4 9 3l-6 24q10-8 14 0q-10 20-24 28q-28 10-45-13z" fill="#9aa0a6" stroke="#6d7379" stroke-width="2"/>
+        <path d="M612 744q14 8 30-2" fill="none" stroke="#6d7379" stroke-width="2"/>
+      </g>
+      <path d="M580 716q50-26 100 4" fill="none" stroke="#efe7d6" stroke-width="5" stroke-linecap="round" opacity=".3"/>
+
+      <g id="spots"></g>
+    </svg>
+  </main>
+
+  <section class="panel" aria-label="Case notes">
+    <div class="caption" id="caption" aria-live="polite" tabindex="0"></div>
+    <div class="actions">
+      <button type="button" id="btn-notebook">Notebook</button>
+      <button type="button" id="btn-hint">Hint</button>
+      <button type="button" id="btn-accuse" class="primary">Accuse</button>
+    </div>
+  </section>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+      <div class="sheet-head">
+        <h2 id="sheet-title"></h2>
+        <button type="button" id="sheet-close" aria-label="Close">Close</button>
+      </div>
+      <div class="sheet-body" id="sheet-body"></div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
