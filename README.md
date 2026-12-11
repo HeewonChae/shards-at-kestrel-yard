@@ -32,4 +32,4 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 This game is made for [Forkomos](http://heeon-macbookair.tail19d071.ts.net:3100/), a place to publish browser games made with AI tools, play them, and fork them. It was started from the [Forkomos starter template](https://github.com/HeewonChae/forkomos-starter), and the [creator docs](http://heeon-macbookair.tail19d071.ts.net:3100/docs) explain how to publish your own.
 
-Code, text and art are released under CC0 1.0 (see `LICENSE`).
+Code, text and art are released under the MIT License (see `LICENSE`).
