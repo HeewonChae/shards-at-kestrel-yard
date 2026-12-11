@@ -8,19 +8,27 @@
   --red: #d8573f;
   --green: #5cbf8d;
   --bar: 44px;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  --serif: Georgia, "Times New Roman", "Noto Serif KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", serif;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 16px/1.45 var(--sans);
   overflow: hidden;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 h1, h2, h3, p { margin: 0; }
-h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; }
+h1, h2, h3, legend, .serif { font-family: var(--serif); }
+/* Korean: break lines between words, not inside them, and never let a long
+   word push a box wider. Headings use the same Korean face as the text, so a
+   title does not mix a Latin serif with a fallback font. */
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(ko) body { line-height: 1.5; }
+html:lang(ko) h1, html:lang(ko) h2, html:lang(ko) h3, html:lang(ko) legend, html:lang(ko) .serif { font-family: var(--sans); font-weight: 700; }
 
 #app {
   position: fixed;
@@ -42,6 +50,25 @@ h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; }
 }
 .bar h1 { font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .status { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--dim); white-space: nowrap; }
+
+/* language switch: lists every language, the current one is lit */
+button.lang { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 0 8px; font-size: 13px; line-height: 1.2; color: var(--dim); background: transparent; white-space: nowrap; word-break: keep-all; }
+button.lang[hidden] { display: none; }
+.lang .on { color: var(--gold); font-weight: 700; }
+.lang .sep { opacity: .6; }
+/* In the bar the button is drawn lower than 44 px, and its touch area is
+   stretched back to 44 px. */
+.bar .lang { position: relative; min-height: 0; height: 32px; }
+.bar .lang::after { content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 44px; }
+/* Narrow windows: the two names stack, and the bar tightens so the title fits. */
+@media (max-width: 480px) {
+  button.lang { flex-direction: column; gap: 0; padding: 0 6px; font-size: 12px; }
+  .lang .sep { display: none; }
+  .bar { gap: 6px; padding: 0 8px 0 10px; }
+  .bar h1 { font-size: 15px; }
+  .status { gap: 6px; }
+  #lives { letter-spacing: 0; }
+}
 #lives { color: var(--gold); letter-spacing: 2px; font-size: 16px; }
 #lives .spent { color: #4b5560; }
 
@@ -49,10 +76,19 @@ h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", serif; }
 #room { width: 100%; height: 100%; display: block; touch-action: manipulation; }
 
 .panel { flex: 1 0 190px; min-height: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); background: var(--card); }
-.caption { flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 10px 14px 4px; }
+/* The four backgrounds draw a soft shadow at an edge only while there is more
+   text to scroll to in that direction. */
+.caption {
+  flex: 1 1 0; min-height: 0; overflow-y: auto; padding: 10px 14px 4px;
+  background:
+    linear-gradient(var(--card) 40%, rgba(31, 40, 48, 0)) top / 100% 26px no-repeat local,
+    linear-gradient(rgba(31, 40, 48, 0), var(--card) 60%) bottom / 100% 26px no-repeat local,
+    linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, 0)) top / 100% 10px no-repeat scroll,
+    linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .45)) bottom / 100% 10px no-repeat scroll;
+}
 .caption h2 { font-size: 18px; margin-bottom: 2px; color: var(--gold); }
 .caption p { font-size: 15px; }
-.caption .tag { display: block; font-size: 13px; color: var(--dim); margin-top: 4px; }
+.caption .tag { display: block; font-size: 13px; color: var(--dim); margin-bottom: 4px; }
 .actions { flex: 0 0 auto; display: flex; gap: 8px; padding: 8px 12px 12px; }
 
 button {
@@ -89,7 +125,13 @@ button:focus-visible, .caption:focus-visible, .choice input:focus-visible + span
 .overlay[hidden] { display: none; }
 .sheet { width: min(640px, 100%); max-height: 100%; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 14px; outline: none; }
 .sheet-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); }
-.sheet-head h2 { font-size: 20px; }
+.sheet-head h2 { font-size: 20px; min-width: 0; }
+.sheet-tools { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; }
+.kicker { color: var(--dim); font-size: 14px; }
+.langs { display: flex; align-items: center; gap: 8px; margin: 14px 0 6px; }
+.langs-label { color: var(--dim); font-size: 14px; margin-right: auto; }
+.langs button { min-width: 96px; }
+.langs button[aria-pressed="true"] { background: #4a3d1c; border-color: var(--gold); color: #fff3d1; }
 .sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 14px 16px 16px; }
 .sheet-body h3 { font-size: 16px; color: var(--gold); margin: 16px 0 6px; }
 .sheet-body h3:first-child { margin-top: 0; }
@@ -103,7 +145,7 @@ button:focus-visible, .caption:focus-visible, .choice input:focus-visible + span
 .missing { color: var(--dim); font-size: 14px; }
 
 fieldset { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
-legend { padding: 0; font-family: Georgia, serif; color: var(--gold); margin-bottom: 6px; }
+legend { padding: 0; color: var(--gold); margin-bottom: 6px; }
 .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .choice { position: relative; display: block; }
 .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -128,6 +170,11 @@ legend { padding: 0; font-family: Georgia, serif; color: var(--gold); margin-bot
 }
 @media (max-height: 420px) {
   :root { --bar: 36px; }
+  /* The bar is lower here, so the switch's touch area reaches a few pixels
+     below it, where nothing else is tappable. */
+  .bar { position: relative; z-index: 1; }
+  .bar .lang { height: 28px; }
+  .bar .lang::after { top: -4px; }
   .choices { grid-template-columns: repeat(4, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
