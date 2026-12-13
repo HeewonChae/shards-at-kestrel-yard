@@ -50,7 +50,7 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
 
 ### Screen and input
 
-- The player has no fixed size. On the game's page it is 4:3 on wide screens and 9:16 on phones held upright (16:9 for Landscape games), and it goes fullscreen when someone presses play. Make the game fill its window and follow `resize`. Size everything from the window (`innerWidth` and `innerHeight`, or 100% of the page), and make it work from a phone held upright (about 320×568) to a wide desktop window.
+- The player has no fixed size. On the game's page it is 4:3 in a wide window beside the game's details; in a narrower window it is 9:16 when the window is taller than wide (16:9 for Landscape games) and 16:9 when it is wider than tall. Make the game fill its window and follow `resize`. Size everything from the window (`innerWidth` and `innerHeight`, or 100% of the page), not from `screen`, and make it work from a phone held upright (about 320×568) to a wide desktop window.
 - The platform plays the game in fullscreen on both desktop and mobile. Pressing play opens fullscreen, and the player keeps a button to leave it and come back; after leaving, play continues inside the frame on the page.
   - Design for the whole screen first: a desktop monitor (16:9, 16:10 or wider) and a phone screen (tall and narrow upright, long and low on its side). The frame on the page is the smaller case.
   - Entering and leaving fullscreen is a `resize` like any other. Do not pause, restart or reload because of it.
@@ -61,8 +61,13 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
   - Keep things usable at every size: text stays readable (about 14 px or more on a phone), touch targets stay at least 44 px, and nothing important sits under a notch or at the very edge. On a dense board whose cells cannot be that large on a phone, make a wrong tap cheap to undo.
   - When the window changes during play (the phone is turned, the browser is resized, fullscreen starts or ends), keep the game's state and lay it out again without a restart.
   - Check it at an upright phone (375×667), the same phone on its side (667×375), a small phone (320×568) and a desktop window (1280×800).
-- Tag the game **Mobile friendly** only if it really plays by touch on a small screen: touch controls, readable text, no need for a keyboard. Otherwise it is PC only.
-- A Mobile friendly game picks a screen orientation when it is deployed. On a phone, fullscreen play turns to it. On iPhones the platform draws the game turned instead, so the game gets a landscape-sized window while the phone is held upright.
+- Tag the game **Mobile friendly** only if it really plays by touch on a small screen:
+  - Touch controls and readable text, nothing that needs a keyboard or hovering.
+  - Keyboard and mouse controls keep working too: the same game is played on computers.
+  - While playing, touches on the game do not scroll or zoom the page.
+
+  Otherwise it is PC only.
+- A Mobile friendly game picks a screen orientation when it is deployed. On a phone, fullscreen play turns to it. On iPhones the platform draws the game turned instead, so the game gets a window of that shape even while the phone is held the other way (landscape-sized while it is upright for Landscape, portrait-sized while it is sideways for Portrait). Make it play well in that shape, and keep it working in other shapes: on a computer, on an iPad and outside fullscreen the window can have any shape.
 
   | Orientation | What happens on a phone | Choose it when |
   |---|---|---|
