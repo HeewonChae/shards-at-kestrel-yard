@@ -123,7 +123,7 @@ Tags, chosen by the owner on the deploy page:
 
 ## License
 
-The template's `LICENSE` is GPL-3.0, which the platform accepts: it can stay, and anyone who publishes a changed copy of the game (a fork) must share its source under GPL-3.0 too.0 too. If the owner wants another license, it must be one of these: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, CC0-1.0, EPL-2.0, GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, MPL-2.0, Unlicense, CC-BY-4.0, CC-BY-SA-4.0. The [Licenses page](http://heeon-macbookair.tail19d071.ts.net:3100/docs/licenses) of the platform's docs has the current list. The owner must have the right to publish every asset under that license, so do not add art, sound or fonts whose license you cannot name.
+The template's `LICENSE` is GPL-3.0, which the platform accepts: it can stay, and anyone who publishes a changed copy of the game (a fork) must share its source under GPL-3.0 too. If the owner wants another license, it must be one of these: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSL-1.0, CC0-1.0, EPL-2.0, GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1, MPL-2.0, Unlicense, CC-BY-4.0, CC-BY-SA-4.0. The [Licenses page](http://heeon-macbookair.tail19d071.ts.net:3100/docs/licenses) of the platform's docs has the current list. The owner must have the right to publish every asset under that license, so do not add art, sound or fonts whose license you cannot name. Images, audio and 3D models made with another AI tool (an image, voice, music or 3D generator) follow that tool's terms, which often depend on the owner's plan: before adding one, ask the owner to confirm the terms allow publishing and redistribution, including commercial use, and put any credit the tool requires in the README.
 
 ## Recipe
 
