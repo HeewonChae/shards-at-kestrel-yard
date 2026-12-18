@@ -71,14 +71,14 @@
     return { v: SAVE_VERSION, found: [], left: MAX_ACCUSATIONS, phase: 'intro' };
   }
 
-  // Players can edit their saves, so take only what fits the case. Saves
-  // without `v` come from before the save script and have the same fields.
+  // Players can edit their saves, so take only what fits the case. A save in
+  // the game's own localStorage key may predate `v`; it has the same fields.
   function readSave(raw) {
     if (raw && Array.isArray(raw.found) && typeof raw.left === 'number' &&
         ['intro', 'play', 'won', 'cold'].indexOf(raw.phase) !== -1) {
       return {
         v: SAVE_VERSION,
-        found: raw.found.filter(function (id) { return !!clueById(id); }),
+        found: raw.found.filter(function (id, i) { return !!clueById(id) && raw.found.indexOf(id) === i; }),
         left: Math.max(0, Math.min(MAX_ACCUSATIONS, raw.left | 0)),
         phase: raw.phase
       };
