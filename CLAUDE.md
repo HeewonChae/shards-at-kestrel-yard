@@ -42,11 +42,33 @@ The platform's docs for creators: [Project setup](http://heeon-macbookair.tail19
 
 - The game runs inside an iframe on its own isolated address. It cannot read the main site's cookies or call its API.
 - Pop-ups, form submissions and navigating the top page are blocked. That includes `<form method="dialog">`: close dialogs and sheets with plain buttons and `dialog.close()`. `alert()`, `confirm()` and `prompt()` work. An iframe inside the game can open only the game's own HTML pages.
-- `localStorage` and IndexedDB work and are kept per game.
+- `localStorage` and IndexedDB work, but browsers may clear them (iPhone Safari clears a game's storage when Safari is closed). To keep players' progress, use the save script (see "Saving progress" below).
 - Keyboard input reaches the game only after the player has clicked or tapped inside it. Esc leaves fullscreen, so never make Esc the only way to do something.
 - Start sound only after the player's first tap, click or key press. Browsers block sound before that.
 - No threads: no `SharedArrayBuffer`, no multi-threaded engine exports. Export engines in single-threaded mode.
 - Calls to outside servers are not blocked. The repository is public, so never put secret keys in the code. Use only keys that are meant to be public in a browser.
+
+### Saving progress
+
+- To keep each player's progress on the site, put `<script src="http://heeon-macbookair.tail19d071.ts.net:3100/sdk/v1.js"></script>` in `index.html`, the page the game runs in, as a tag before the game's own scripts and without `async` or `defer`, so it is ready when the game starts. Loading it from JavaScript does not count, and a frame the game opens inside itself cannot use it. A version with the tag saves progress: players sign in to play it, and the game's History says "Saves progress".
+- Load once when the game starts, inside an async function (top-level `await` only works in modules), and only when the script loaded:
+
+  ```js
+  let state = { v: 1, level: 1 };
+  async function start() {
+    if (window.forkomos) state = (await forkomos.load()) ?? state;
+    // Start the game here.
+  }
+  start();
+  ```
+
+  `load()` gives the saved data or `null` for a new game. Show a loading screen while it waits and never give up on it with a timeout: a game that starts over while it waits replaces the player's save. A `save()` before `load()` has finished is not kept.
+- Call `window.forkomos?.save(state)` when progress changes, not every frame. `state` is anything JSON can hold, up to 64 KB. Put a format version in it (`v: 1`) and keep reading older versions: a new deploy keeps existing saves.
+- `save()` never throws. It may give `{ saved: false, reason }` with `too_large`, `not_json`, `blocked`, `not_loaded`, `off` (this version does not save because the script was loaded from JavaScript instead of the tag; `load()` then gives `null`), or `unavailable` (outside the site). Keep the game playable then, and also when the script did not load (`window.forkomos` is missing).
+- Do not read or change `window.name`; the script uses it to tell that it runs on the site.
+- Players can edit their saves. Never use them for scores or rewards.
+- Outside the site (opening the file, an AI tool's preview), the same calls use the browser's `localStorage` with the same 64 KB limit.
+- An engine's own save files (Unity, Godot, Ren'Py) are cleared the same way. To keep progress, call `forkomos.load()` and `forkomos.save()` from the engine's save code through its JavaScript bridge.
 
 ### Screen and input
 
