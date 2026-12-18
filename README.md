@@ -12,7 +12,7 @@ A short scene-investigation mystery for the browser. The night before the Harbou
 - **Language**: the game starts in Korean when the browser is set to Korean, and in English otherwise. Change it with the **English / 한국어** buttons on the briefing, or with the **EN / 한국어** button in the top bar and at the top of every sheet. The switch is immediate and keeps your clues, tries and whatever sheet is open.
 - Keyboard: Tab moves between spots and buttons, Enter or Space examines, `N` notebook, `H` hint, `A` accuse, `L` language, Esc closes a sheet.
 
-Progress and the chosen language are kept in the browser's `localStorage`.
+On Forkomos, progress is saved to the player's account with the site's save script, so it follows them to another browser or device. Opened anywhere else, progress is kept in the browser's `localStorage`. The chosen language is always kept in the browser's `localStorage`.
 
 ## Run it locally
 
@@ -27,7 +27,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 | Path | What it is |
 |---|---|
-| `game/` | The game: `index.html` (the scene is inline SVG), `style.css`, `strings.js` (all text, in English and Korean), `game.js`. No build step, no outside requests |
+| `game/` | The game: `index.html` (the scene is inline SVG), `style.css`, `strings.js` (all text, in English and Korean), `game.js`. No build step. The only outside request is the Forkomos save script |
 | `media/cover.png` | The cover image, 1280×720 |
 | `RECIPE.md` | How the game was made |
 

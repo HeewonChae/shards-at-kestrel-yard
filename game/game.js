@@ -2,6 +2,7 @@
   'use strict';
 
   var SAVE_KEY = 'shards-at-kestrel-yard-v1';
+  var SAVE_VERSION = 1;
   var LANG_KEY = 'shards-at-kestrel-yard-lang';
   var MAX_ACCUSATIONS = 3;
   var CLUES_TO_ACCUSE = 6;
@@ -35,7 +36,7 @@
 
   var lang = loadLang();
   var L = TEXT[lang];
-  var state = load();
+  var state = fresh();
   var pick = { who: null, what: null, why: null };
   // Number of correct parts in the last wrong accusation, or null.
   var lastRight = null;
@@ -67,23 +68,42 @@
   };
 
   function fresh() {
-    return { found: [], left: MAX_ACCUSATIONS, phase: 'intro' };
+    return { v: SAVE_VERSION, found: [], left: MAX_ACCUSATIONS, phase: 'intro' };
   }
 
-  function load() {
+  // Players can edit their saves, so take only what fits the case. Saves
+  // without `v` come from before the save script and have the same fields.
+  function readSave(raw) {
+    if (raw && Array.isArray(raw.found) && typeof raw.left === 'number' &&
+        ['intro', 'play', 'won', 'cold'].indexOf(raw.phase) !== -1) {
+      return {
+        v: SAVE_VERSION,
+        found: raw.found.filter(function (id) { return !!clueById(id); }),
+        left: Math.max(0, Math.min(MAX_ACCUSATIONS, raw.left | 0)),
+        phase: raw.phase
+      };
+    }
+    return fresh();
+  }
+
+  // The Forkomos save script keeps the save on the player's account on the
+  // site, and in localStorage anywhere else. Without it, the game keeps its own.
+  async function load() {
+    if (window.forkomos) return readSave(await window.forkomos.load());
     try {
-      var raw = JSON.parse(localStorage.getItem(SAVE_KEY));
-      if (raw && Array.isArray(raw.found) && typeof raw.left === 'number' &&
-          ['intro', 'play', 'won', 'cold'].indexOf(raw.phase) !== -1) {
-        raw.found = raw.found.filter(function (id) { return !!clueById(id); });
-        raw.left = Math.max(0, Math.min(MAX_ACCUSATIONS, raw.left | 0));
-        return raw;
-      }
+      return readSave(JSON.parse(localStorage.getItem(SAVE_KEY)));
     } catch (e) { /* storage blocked or bad data: start fresh */ }
     return fresh();
   }
 
   function save() {
+    if (window.forkomos) {
+      // Never throws. A save that is not kept leaves the game playable.
+      window.forkomos.save(state).then(function (result) {
+        if (!result.saved) console.warn('Progress not saved: ' + result.reason);
+      });
+      return;
+    }
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) { /* play on without saving */ }
   }
 
@@ -290,10 +310,10 @@
 
   function fillSheet(kind) {
     el.sheetBody.textContent = '';
-    el.sheetClose.hidden = kind === 'intro' || kind === 'won' || kind === 'cold';
+    el.sheetClose.hidden = kind === 'loading' || kind === 'intro' || kind === 'won' || kind === 'cold';
     // The briefing has its own, larger language buttons.
-    el.sheetLang.hidden = kind === 'intro';
-    ({ intro: sheetIntro, notebook: sheetNotebook, accuse: sheetAccuse, won: sheetWon, cold: sheetCold })[kind]();
+    el.sheetLang.hidden = kind === 'loading' || kind === 'intro';
+    ({ loading: sheetLoading, intro: sheetIntro, notebook: sheetNotebook, accuse: sheetAccuse, won: sheetWon, cold: sheetCold })[kind]();
   }
 
   function closeSheet() {
@@ -301,6 +321,13 @@
     sheetKind = null;
     if (returnFocus && returnFocus.focus) returnFocus.focus();
     returnFocus = null;
+  }
+
+  // Covers the room until the save has loaded, so nothing can be played or
+  // saved over it before then.
+  function sheetLoading() {
+    el.sheetTitle.textContent = L.ui.title;
+    el.sheetBody.appendChild(h('p', { 'class': 'lead', text: L.ui.loading }));
   }
 
   function sheetIntro() {
@@ -518,9 +545,28 @@
   var problems = window.KESTREL_TEXT_CHECK();
   if (problems.length) console.error('Text check failed:\n' + problems.join('\n'));
 
+  // No timeout on the load: a game that starts over while it waits replaces
+  // the player's save.
+  async function start() {
+    state = await load();
+    render();
+    showIdle();
+    // Swap the loading sheet without moving focus: the site's frame refuses
+    // focus() that does not follow a tap or key press.
+    if (state.phase === 'intro') {
+      sheetKind = 'intro';
+      fillSheet('intro');
+    } else {
+      el.overlay.hidden = true;
+      sheetKind = null;
+      returnFocus = null;
+    }
+  }
+
   buildSpots();
   applyLang();
   render();
   showIdle();
-  if (state.phase === 'intro') openSheet('intro');
+  openSheet('loading');
+  start();
 }());
